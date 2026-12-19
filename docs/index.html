@@ -11,6 +11,14 @@
 <meta property="og:title" content="Электронный журнал+ — быстрый журнал учителя поверх staff.e-schools.by">
 <meta property="og:description" content="ЭЖ+ открывает отметки, темы уроков и итоговые поверх staff.e-schools.by: расширение для Chrome и приложение для Android. Установка в четыре шага, без тестового режима.">
 <meta property="og:url" content="https://morkxdddd.github.io/eschool_landing/">
+<meta property="og:image" content="https://morkxdddd.github.io/eschool_landing/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Электронный журнал+ (ЭЖ+) — быстрый журнал учителя поверх staff.e-schools.by">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Электронный журнал+ — быстрый журнал учителя поверх staff.e-schools.by">
+<meta name="twitter:description" content="ЭЖ+ открывает отметки, темы уроков и итоговые поверх staff.e-schools.by: расширение для Chrome и приложение для Android. Установка в четыре шага, без тестового режима.">
+<meta name="twitter:image" content="https://morkxdddd.github.io/eschool_landing/assets/img/og.png">
 
 <meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D141E" media="(prefers-color-scheme: dark)">
@@ -18,16 +26,19 @@
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('esplus-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)}catch(e){d.setAttribute('data-theme','light')}})();</script>
 <link rel="preload" href="/eschool_landing/assets/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/eschool_landing/assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/eschool_landing/assets/fonts/literata-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/eschool_landing/assets/fonts/literata-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/eschool_landing/assets/css/site.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">К содержанию</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="/eschool_landing/" aria-label="Электронный журнал+ — на главную">
+    <a class="brand" href="/eschool_landing/">
       <img src="/eschool_landing/assets/img/icon-128.png" width="32" height="32" alt="">
       <span class="brand-long">Электронный журнал+</span>
-      <span class="brand-short" aria-hidden="true">ЭЖ+</span>
+      <span class="brand-short">ЭЖ+</span>
+      <span class="sr-only"> — на главную</span>
     </a>
     <nav class="site-nav" aria-label="Основная навигация">
         <a href="/eschool_landing/#what">Что это</a>
@@ -41,7 +52,7 @@
         <svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8a8.2 8.2 0 1 0 10.4 10.4Z"/></svg>
         <svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6 6.2 6.2M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
       </button>
-      <a class="btn btn-primary header-cta" href="/eschool_landing/#install">Установить</a>
+      <a class="btn btn-primary header-cta" href="/eschool_landing/#install"><svg class="cta-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg><span class="cta-label">Установить</span></a>
       <button class="btn btn-outline menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
         Меню <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
       </button>
@@ -117,23 +128,19 @@
           <p class="hero-note">Неофициальный проект. Не связан с e-schools.by, РИОС и школами. Работает поверх сайта, а не вместо него.</p>
         </div>
         <div class="hero-figure">
-          <figure class="cell-figure" aria-labelledby="cell-caption">
-          <div class="journal" role="img" aria-label="Схема журнала: таблица из пяти учеников и пяти дат. В строке «Ученик 3» и столбце «17.12» выбрана клетка с отметкой 5, строка и столбец подсвечены, вокруг клетки угловые скобки прицела. Внизу строка состояния: 17.12, Ученик 3, черновик.">
-            <div class="journal-top" aria-hidden="true">
-              <span class="j-title">7 «А» · Алгебра</span>
-              <span class="j-sub">II четверть</span>
-            </div>
-            <div class="journal-grid" aria-hidden="true"><span class="jcell jhead jname">Ученик</span><span class="jcell jhead">08.12</span><span class="jcell jhead">11.12</span><span class="jcell jhead">15.12</span><span class="jcell jhead jcol">17.12</span><span class="jcell jhead">21.12</span><span class="jcell jname">Ученик 1</span><span class="jcell">4</span><span class="jcell">5</span><span class="jcell">3</span><span class="jcell jempty jcol">—</span><span class="jcell">4</span><span class="jcell jname">Ученик 2</span><span class="jcell">5</span><span class="jcell">4</span><span class="jcell">4</span><span class="jcell jcol">5</span><span class="jcell jempty">—</span><span class="jcell jname jrow">Ученик 3</span><span class="jcell jrow">3</span><span class="jcell jrow">5</span><span class="jcell jfrac jrow">5/4</span><span class="jcell jcol jrow jactive"><span class="br br-tl"></span><span class="br br-tr"></span><span class="br br-bl"></span><span class="br br-br"></span>5</span><span class="jcell jempty jrow">—</span><span class="jcell jname">Ученик 4</span><span class="jcell">4</span><span class="jcell jempty">—</span><span class="jcell">4</span><span class="jcell jabs jcol">Н</span><span class="jcell">5</span><span class="jcell jname">Ученик 5</span><span class="jcell">5</span><span class="jcell">5</span><span class="jcell jempty">—</span><span class="jcell jcol">4</span><span class="jcell">4</span></div>
-            <div class="journal-strip" aria-hidden="true">
-              <span class="strip-main">17.12 · Ученик 3</span>
-              <span class="strip-hint">Черновик · <kbd>Ctrl</kbd>+<kbd>S</kbd> — сохранить</span>
-            </div>
-          </div>
-          <figcaption class="fig-cap" id="cell-caption">
-            <span><strong>Схема интерфейса.</strong> Класс, имена, даты и оценки вымышленные.</span>
-            <span>Синим подсвечены строка и столбец выбранной клетки «5», угловые скобки — прицел, внизу — строка состояния с датой и учеником.</span>
-          </figcaption>
-        </figure>
+          <figure class="shot shot--hero" aria-labelledby="cell-caption">
+            <img
+              src="/eschool_landing/assets/img/screens/journal-hero.webp"
+              srcset="/eschool_landing/assets/img/screens/journal-hero-800.webp 800w, /eschool_landing/assets/img/screens/journal-hero.webp 1600w"
+              sizes="(min-width: 1024px) 676px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+              width="1600" height="840"
+              alt="Реальный интерфейс ЭЖ+ поверх staff.e-schools.by: журнал 7 А · Алгебра, 2 четверть, таблица из восьми учеников и отметок; прицел на клетке «5» Громовой Софьи, внизу строка с датой 02.12.2026, уроком 6-м и именем ученицы. Данные вымышленные."
+              fetchpriority="high" decoding="async">
+            <figcaption class="fig-cap" id="cell-caption">
+              <span><strong>Реальный интерфейс ЭЖ+.</strong> 7 А · Алгебра, 2 четверть. Школа, учитель, ученики, даты и отметки вымышленные.</span>
+              <span>Прицел на клетке «5»: подсвечены строка и столбец, внизу — дата урока и ученик.</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -300,14 +307,16 @@
             <h3>Как обновлять</h3>
             <p>Скачайте новый ZIP, замените файлы в <strong>той же папке</strong> и нажмите «Обновить» на карточке ЭЖ+, затем обновите вкладку журнала. Новая папка — это новое расширение: черновики, роли и настройки могут потеряться.</p>
           </div>
-          <div class="panel-block">
-            <h3>Если не получилось</h3>
-            <p>Пишет, что не найден <code>manifest.json</code>? Проверьте, что файл лежит прямо в выбранной папке. Не хватает прав или папка на сетевом диске? Перенесите её в «Документы» или на рабочий стол.</p>
-          </div>
+          <details class="panel-block panel-fold">
+            <summary><h3>Если не получилось</h3><span class="fold-ico" aria-hidden="true"></span></summary>
+            <div class="panel-fold-body">
+              <p>Пишет, что не найден <code>manifest.json</code>? Проверьте, что файл лежит прямо в выбранной папке. Не хватает прав или папка на сетевом диске? Перенесите её в «Документы» или на рабочий стол.</p>
+            </div>
+          </details>
           <details class="sha">
         <summary>Контрольная сумма SHA-256</summary>
         <div class="sha-body">
-          <p>Сверьте файл с этим значением, если скачивали его с GitHub Releases, а не с сайта.</p>
+          <p>Сверьте скачанный файл с этим значением SHA-256 — неважно, откуда он скачан: с сайта или с GitHub Releases.</p>
           <code class="hash">8953b71f42761656cd08d4ca1de92c84b9f3951a962aa74ad0a2e69b972b6f21</code>
           <div class="copy-row">
             <button class="btn btn-outline" type="button" data-copy data-copy-value="8953b71f42761656cd08d4ca1de92c84b9f3951a962aa74ad0a2e69b972b6f21"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="10" height="10" rx="1.5"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></svg>Копировать SHA-256</button>
@@ -371,14 +380,16 @@
             <h3>Как обновлять</h3>
             <p>Скачайте новый APK и установите его <strong>поверх старой версии</strong> — данные сохраняются. Если раньше стояла отладочная сборка, сначала удалите её: локальные данные при этом пропадут.</p>
           </div>
-          <div class="panel-block">
-            <h3>Если не получилось</h3>
-            <p>Установка не начинается? Разрешите установку из этого источника в появившемся окне. Ошибка о подписи? Удалите старую сборку и установите заново.</p>
-          </div>
+          <details class="panel-block panel-fold">
+            <summary><h3>Если не получилось</h3><span class="fold-ico" aria-hidden="true"></span></summary>
+            <div class="panel-fold-body">
+              <p>Установка не начинается? Разрешите установку из этого источника в появившемся окне. Ошибка о подписи? Удалите старую сборку и установите заново.</p>
+            </div>
+          </details>
           <details class="sha">
         <summary>Контрольная сумма SHA-256</summary>
         <div class="sha-body">
-          <p>Сверьте файл с этим значением, если скачивали его с GitHub Releases, а не с сайта.</p>
+          <p>Сверьте скачанный файл с этим значением SHA-256 — неважно, откуда он скачан: с сайта или с GitHub Releases.</p>
           <code class="hash">3018d1e6f1911b760ce7ee8901637cc6d4dfbe51e09717945fd9780fbbfebae0</code>
           <div class="copy-row">
             <button class="btn btn-outline" type="button" data-copy data-copy-value="3018d1e6f1911b760ce7ee8901637cc6d4dfbe51e09717945fd9780fbbfebae0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="10" height="10" rx="1.5"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></svg>Копировать SHA-256</button>
@@ -461,17 +472,31 @@
           <p class="lead c6 sec-lead">Пять частей ЭЖ+: журнал, план уроков, итоговые, черновики и приложение для Android. Ниже — что именно в них есть.</p>
         </div>
         <div class="ftabs spread" data-tabs data-tabs-orient="vertical">
-          <div class="ftablist c3" role="tablist" aria-label="Разделы возможностей" aria-orientation="vertical">
-            <button type="button" role="tab" class="ftab" id="ftab-journal" aria-controls="fpanel-journal" aria-selected="true" tabindex="0" data-tab-id="journal">Журнал</button>
-            <button type="button" role="tab" class="ftab" id="ftab-plans" aria-controls="fpanel-plans" aria-selected="false" tabindex="-1" data-tab-id="plans">План уроков</button>
-            <button type="button" role="tab" class="ftab" id="ftab-finals" aria-controls="fpanel-finals" aria-selected="false" tabindex="-1" data-tab-id="finals">Итоговые</button>
-            <button type="button" role="tab" class="ftab" id="ftab-drafts" aria-controls="fpanel-drafts" aria-selected="false" tabindex="-1" data-tab-id="drafts">Черновики и сохранение</button>
-            <button type="button" role="tab" class="ftab" id="ftab-android" aria-controls="fpanel-android" aria-selected="false" tabindex="-1" data-tab-id="android">Android</button>
+          <div class="ftablist-wrap c3">
+            <div class="ftablist" role="tablist" aria-label="Разделы возможностей" aria-orientation="vertical">
+              <button type="button" role="tab" class="ftab" id="ftab-journal" aria-controls="fpanel-journal" aria-selected="true" tabindex="0" data-tab-id="journal">Журнал</button>
+              <button type="button" role="tab" class="ftab" id="ftab-plans" aria-controls="fpanel-plans" aria-selected="false" tabindex="-1" data-tab-id="plans">План уроков</button>
+              <button type="button" role="tab" class="ftab" id="ftab-finals" aria-controls="fpanel-finals" aria-selected="false" tabindex="-1" data-tab-id="finals">Итоговые</button>
+              <button type="button" role="tab" class="ftab" id="ftab-drafts" aria-controls="fpanel-drafts" aria-selected="false" tabindex="-1" data-tab-id="drafts">Черновики и сохранение</button>
+              <button type="button" role="tab" class="ftab" id="ftab-android" aria-controls="fpanel-android" aria-selected="false" tabindex="-1" data-tab-id="android">Android</button>
+            </div>
+            <button class="ftabnav ftabnav--prev" type="button" data-ftab-scroll="-1" aria-label="Пролистать разделы назад" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button class="ftabnav ftabnav--next" type="button" data-ftab-scroll="1" aria-label="Пролистать разделы вперёд" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
           </div>
           <div class="ftabs-panels c9">
             <section class="ftabpanel" role="tabpanel" id="fpanel-journal" aria-labelledby="ftab-journal" tabindex="0">
               <h3>Журнал</h3>
               <p class="flead">Отметки, пропуски и комментарии в одной таблице — с клавиатуры или мышью.</p>
+              <figure class="shot">
+                <img
+                  src="/eschool_landing/assets/img/screens/journal-mark-menu.webp"
+                  srcset="/eschool_landing/assets/img/screens/journal-mark-menu-720.webp 720w, /eschool_landing/assets/img/screens/journal-mark-menu.webp 1440w"
+                  sizes="(min-width: 1240px) 876px, (min-width: 1024px) 714px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+                  width="1440" height="883"
+                  alt="Реальный интерфейс ЭЖ+: журнал 7 А · Алгебра, 2 четверть. На клетке «5» открыто меню отметки — цифры 1–10, переключатель «Обычная / Дробная», тип «Контрольная работа» и комментарий к ней. Данные вымышленные."
+                  loading="lazy" decoding="async">
+                <figcaption class="fig-cap"><span><strong>Меню отметки.</strong> 7 А · Алгебра: на клетке «5» открыты цифры 1–10, «Обычная / Дробная», тип работы и комментарий. Данные вымышленные.</span></figcaption>
+              </figure>
               <dl class="spec">
                 <div class="spec-row"><dt>Отметки</dt><dd>Цифры <code>1</code>–<code>9</code> ставятся с клавиатуры, <code>0</code> — десятка. Пропуск — <code>Н</code>.</dd></div>
                 <div class="spec-row"><dt>Дробные</dt><dd>В меню клетки переключите «Обычная» на «Дробная», выберите два числа и нажмите «OK» — получится <code>5/4</code>.</dd></div>
@@ -485,6 +510,16 @@
             <section class="ftabpanel" role="tabpanel" id="fpanel-plans" aria-labelledby="ftab-plans" tabindex="0">
               <h3>План уроков</h3>
               <p class="flead">Темы и домашние задания на четверть — списком, а не по одной клетке.</p>
+              <figure class="shot">
+                <img
+                  src="/eschool_landing/assets/img/screens/plan-bulk.webp"
+                  srcset="/eschool_landing/assets/img/screens/plan-bulk-720.webp 720w, /eschool_landing/assets/img/screens/plan-bulk.webp 1440w"
+                  sizes="(min-width: 1240px) 876px, (min-width: 1024px) 714px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+                  width="1440" height="883"
+                  alt="Реальный интерфейс ЭЖ+: окно «Массовое заполнение плана» поверх размытого журнала 7 А · Алгебра. Слева шесть строк тем и домашних заданий, справа превью «Строка → дата урока» на шесть уроков; выбрана строка 3 — 14.12.2026, №10. Данные вымышленные."
+                  loading="lazy" decoding="async">
+                <figcaption class="fig-cap"><span><strong>Массовое заполнение плана.</strong> Шесть строк тем и домашних заданий → шесть уроков без темы; выбрана строка 3 (14.12.2026, урок №10). Данные вымышленные.</span></figcaption>
+              </figure>
               <dl class="spec">
                 <div class="spec-row"><dt>Редактор урока</dt><dd>Тема, домашнее задание, срок сдачи, вид урока, комментарий и сообщение родителям.</dd></div>
                 <div class="spec-row"><dt>Скопировать из другого урока</dt><dd>Из прошлых уроков этого класса или параллельных классов. Предпросмотр показывает, что попадёт в урок.</dd></div>
@@ -497,16 +532,46 @@
             <section class="ftabpanel" role="tabpanel" id="fpanel-finals" aria-labelledby="ftab-finals" tabindex="0">
               <h3>Итоговые и успеваемость</h3>
               <p class="flead">Четверть и год — таблицей, с тем же подтверждением, что и отметки.</p>
+              <figure class="shot">
+                <img
+                  src="/eschool_landing/assets/img/screens/finals.webp"
+                  srcset="/eschool_landing/assets/img/screens/finals-720.webp 720w, /eschool_landing/assets/img/screens/finals.webp 1440w"
+                  sizes="(min-width: 1240px) 876px, (min-width: 1024px) 714px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+                  width="1440" height="699"
+                  alt="Реальный интерфейс ЭЖ+: таблица «Итоговые · 7 А» за 2026/2027 учебный год. У восьми учеников заполнены 1-я и 2-я четверти и годовая отметка, 3-я и 4-я четверти — пустые клетки с плюсом. Данные вымышленные."
+                  loading="lazy" decoding="async">
+                <figcaption class="fig-cap"><span><strong>Итоговые · 7 А.</strong> 1-я и 2-я четверти и годовая заполнены; 3-я и 4-я — пустые клетки «+». Данные вымышленные.</span></figcaption>
+              </figure>
               <dl class="spec">
                 <div class="spec-row"><dt>Таблица</dt><dd>Итоговые за все четверти и за год в одном месте.</dd></div>
                 <div class="spec-row"><dt>Быстро</dt><dd>Поставить или очистить итоговую можно прямо в таблице.</dd></div>
                 <div class="spec-row"><dt>Сохранение</dt><dd>Как у отметок: сверка «было → станет» и подтверждение.</dd></div>
                 <div class="spec-row"><dt>Успеваемость ученика</dt><dd>Открывается из карточки ученика: отдельная таблица на весь экран, выбор четверти и средний балл по каждому предмету.</dd></div>
               </dl>
+              <figure class="shot">
+                <img
+                  src="/eschool_landing/assets/img/screens/performance.webp"
+                  srcset="/eschool_landing/assets/img/screens/performance-720.webp 720w, /eschool_landing/assets/img/screens/performance.webp 1440w"
+                  sizes="(min-width: 1240px) 876px, (min-width: 1024px) 714px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+                  width="1440" height="859"
+                  alt="Реальный интерфейс ЭЖ+: страница «Успеваемость» ученицы Громовой Софьи Максимовны, 7 «А», 2 четверть. Матрица из шести предметов с отметками, датами и средним баллом по каждому предмету. Данные вымышленные."
+                  loading="lazy" decoding="async">
+                <figcaption class="fig-cap"><span><strong>Успеваемость ученика.</strong> Громова Софья Максимовна, 7 «А», 2 четверть: 6 предметов, 31 отметка и средний балл по каждому. Данные вымышленные.</span></figcaption>
+              </figure>
             </section>
             <section class="ftabpanel" role="tabpanel" id="fpanel-drafts" aria-labelledby="ftab-drafts" tabindex="0">
               <h3>Черновики и сохранение</h3>
               <p class="flead">Пока вы не нажали «Сохранить на сервер», изменения остаются у вас.</p>
+              <figure class="shot">
+                <img
+                  src="/eschool_landing/assets/img/screens/save-confirm.webp"
+                  srcset="/eschool_landing/assets/img/screens/save-confirm-720.webp 720w, /eschool_landing/assets/img/screens/save-confirm.webp 1440w"
+                  sizes="(min-width: 1240px) 876px, (min-width: 1024px) 714px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+                  width="1440" height="883"
+                  alt="Реальный интерфейс ЭЖ+: окно «Проверить перед сохранением» поверх размытого журнала. В таблице «Было → Станет» три изменения отметок: Волков Илья 3 → 4, Аверин Артём — → 5, Дмитриев Лев — → н; подтверждение ещё не нажато. Данные вымышленные."
+                  loading="lazy" decoding="async">
+                <figcaption class="fig-cap"><span><strong>Проверка перед сохранением.</strong> Три изменения отметок в таблице «Было → Станет»; подтверждение ещё не нажато. Данные вымышленные.</span></figcaption>
+              </figure>
               <dl class="spec">
                 <div class="spec-row"><dt>Черновик</dt><dd>Автосохранение в браузере до 14 дней. Черновик привязан к школе, классу, предмету, четверти и подгруппе.</dd></div>
                 <div class="spec-row"><dt>Отмена</dt><dd><kbd>Ctrl/Cmd+Z</kbd> и <kbd>Ctrl/Cmd+Shift+Z</kbd>, до 50 шагов. Массовое выставление отменяется одним шагом.</dd></div>
@@ -520,14 +585,26 @@
             <section class="ftabpanel" role="tabpanel" id="fpanel-android" aria-labelledby="ftab-android" tabindex="0">
               <h3>Android</h3>
               <p class="flead">Тот же журнал в приложении для Android 7.0 и новее.</p>
-              <dl class="spec">
-                <div class="spec-row"><dt>Экран</dt><dd>Мобильная вёрстка и режим «Только журнал».</dd></div>
-                <div class="spec-row"><dt>Масштаб</dt><dd>От 80 до 200% и масштабирование двумя пальцами.</dd></div>
-                <div class="spec-row"><dt>Данные</dt><dd>Черновики, настройки и роли остаются на телефоне. С компьютером не синхронизируются.</dd></div>
-                <div class="spec-row"><dt>Вход</dt><dd>Автовхода нет: логин и пароль вводятся на официальной странице входа.</dd></div>
-                <div class="spec-row"><dt>Обновления</dt><dd>Только вручную: новый APK ставится поверх старой версии.</dd></div>
-                <div class="spec-row"><dt>Чего нет</dt><dd>Проверки обновлений внутри приложения тоже нет.</dd></div>
-              </dl>
+              <div class="shot-split">
+                <figure class="shot shot--portrait">
+                  <img
+                    src="/eschool_landing/assets/img/screens/mobile-journal.webp"
+                    srcset="/eschool_landing/assets/img/screens/mobile-journal-320.webp 320w, /eschool_landing/assets/img/screens/mobile-journal.webp 640w"
+                    sizes="(min-width: 340px) 300px, calc(100vw - 40px)"
+                    width="640" height="1116"
+                    alt="Мобильная раскладка ЭЖ+ на экране 390×844: журнал 7 А · Алгебра, 2 четверть, поиск ученика и таблица отметок; строка кнопок под заголовком прокручивается по горизонтали. Данные вымышленные."
+                    loading="lazy" decoding="async">
+                  <figcaption class="fig-cap"><span><strong>Мобильная раскладка ЭЖ+</strong> на экране 390×844. Не снимок APK. Данные вымышленные.</span></figcaption>
+                </figure>
+                <dl class="spec">
+                  <div class="spec-row"><dt>Экран</dt><dd>Мобильная вёрстка и режим «Только журнал».</dd></div>
+                  <div class="spec-row"><dt>Масштаб</dt><dd>От 80 до 200% и масштабирование двумя пальцами.</dd></div>
+                  <div class="spec-row"><dt>Данные</dt><dd>Черновики, настройки и роли остаются на телефоне. С компьютером не синхронизируются.</dd></div>
+                  <div class="spec-row"><dt>Вход</dt><dd>Автовхода нет: логин и пароль вводятся на официальной странице входа.</dd></div>
+                  <div class="spec-row"><dt>Обновления</dt><dd>Только вручную: новый APK ставится поверх старой версии.</dd></div>
+                  <div class="spec-row"><dt>Чего нет</dt><dd>Проверки обновлений внутри приложения тоже нет.</dd></div>
+                </dl>
+              </div>
             </section>
           </div>
         </div>
@@ -541,21 +618,18 @@
           <p class="lead">Если у вас есть роль завуча на сайте или она включена локально, в меню появляются «Все классы», «Ученики» и «Работники». Журнал, отметки и итоговые открываются так же, как в своём классе.</p>
           <div class="reg">
             <div class="reg-row">
-              <span class="cell-no" aria-hidden="true">1</span>
               <div class="reg-body">
                 <h3>Все классы</h3>
                 <p>Классы всей школы в одном списке. Выберите класс, предмет и группу — откроется обычный журнал с отметками, планом и итоговыми.</p>
               </div>
             </div>
             <div class="reg-row">
-              <span class="cell-no" aria-hidden="true">2</span>
               <div class="reg-body">
                 <h3>Ученики — только для чтения</h3>
                 <p>Поиск, фильтры, сортировка и страницы. В карточке — класс, дата рождения и статус; успеваемость открывается отдельной таблицей с выбором четверти.</p>
               </div>
             </div>
             <div class="reg-row">
-              <span class="cell-no" aria-hidden="true">3</span>
               <div class="reg-body">
                 <h3>Работники — только для чтения</h3>
                 <p>Список и карточки сотрудников: должность, предметы, классы и классное руководство.</p>
@@ -570,35 +644,19 @@
           </div>
         </div>
         <div class="c7">
-          <div class="role-panel" role="group" aria-label="Схема: что открывает роль завуча">
-            <div class="role-panel-head">
-              <span>Роль «Завуч» в интерфейсе ЭЖ+</span>
-              <span class="rp-cap">схема, не снимок экрана</span>
-            </div>
-            <div class="role-rows">
-              <div class="role-row">
-                <span class="rr-name">Все классы</span>
-                <span class="rr-desc">все классы школы, любой предмет и группа</span>
-              </div>
-              <div class="role-row">
-                <span class="rr-name">Ученики <span class="tag">только чтение</span></span>
-                <span class="rr-desc">список, карточка, успеваемость</span>
-              </div>
-              <div class="role-row">
-                <span class="rr-name">Работники <span class="tag">только чтение</span></span>
-                <span class="rr-desc">список и карточки сотрудников</span>
-              </div>
-              <div class="role-row">
-                <span class="rr-name">Мой класс <small>роль «Классный руководитель»</small></span>
-                <span class="rr-desc">все предметы своего класса</span>
-              </div>
-            </div>
-            <div class="role-panel-foot">
-              <p><strong>Локально:</strong> роли, подгруппы и учителя подгрупп хранятся только в этом браузере.</p>
-              <p><strong>На сайте:</strong> права и состав классов не меняются — их по-прежнему проверяет сервер.</p>
-              <p class="rp-note">Схема. Подписи условные, данные вымышленные.</p>
-            </div>
-          </div>
+          <figure class="shot shot--deputy">
+            <img
+              src="/eschool_landing/assets/img/screens/deputy-students-dark.webp"
+              srcset="/eschool_landing/assets/img/screens/deputy-students-dark-700.webp 700w, /eschool_landing/assets/img/screens/deputy-students-dark.webp 1400w"
+              sizes="(min-width: 1024px) 676px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+              width="1400" height="930"
+              alt="Реальный интерфейс ЭЖ+ в тёмной теме, роль завуча: страница «Ученики» — 19 обучающихся, фильтры по параллели, классу и статусу, таблица с кнопками «Карточка» и «Успеваемость», внизу страницы 1–10 из 19. Данные вымышленные."
+              loading="lazy" decoding="async">
+            <figcaption class="fig-cap">
+              <span><strong>Режим завуча.</strong> Список учеников в тёмной теме. Данные вымышленные.</span>
+              <span><strong>Локально:</strong> роли, подгруппы и учителя подгрупп хранятся только в этом браузере. <strong>На сайте:</strong> права и состав классов не меняются — их по-прежнему проверяет сервер.</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -613,28 +671,24 @@
           <div class="c7">
             <div class="sec-facts">
               <div class="sec-fact">
-                <span class="cell-no" aria-hidden="true">1</span>
                 <div>
                   <h3>Работает на staff.e-schools.by через вашу сессию</h3>
                   <p>Отметки, темы, домашние задания и итоговые уходят в тот же журнал. Своих серверов у проекта нет.</p>
                 </div>
               </div>
               <div class="sec-fact">
-                <span class="cell-no" aria-hidden="true">2</span>
                 <div>
                   <h3>Настройки, черновики, роли и подгруппы — локально</h3>
                   <p>Лежат в браузере или на телефоне. Между устройствами ничего не синхронизируется.</p>
                 </div>
               </div>
               <div class="sec-fact">
-                <span class="cell-no" aria-hidden="true">3</span>
                 <div>
                   <h3>Изменения — только по кнопке «Сохранить на сервер»</h3>
                   <p>Перед отправкой расширение перечитывает журнал и показывает «было → станет». Если данные на сервере изменились, сохранение останавливается.</p>
                 </div>
               </div>
               <div class="sec-fact">
-                <span class="cell-no" aria-hidden="true">4</span>
                 <div>
                   <h3>Тестового режима нет</h3>
                   <p>Подтверждённое сохранение сразу меняет настоящий журнал, поэтому проверяйте класс, предмет, ученика, дату и группу.</p>
@@ -746,7 +800,7 @@
       <div class="wrap spread">
         <div class="c7">
           <h2 id="cta-title">Установите ЭЖ+ и попробуйте первую отметку</h2>
-          <p class="lead">Скачайте файл для своей платформы. Установка займёт четыре шага, а черновик первой отметки появится сразу.</p>
+          <p class="lead">Скачайте файл для своей платформы. Установка займёт четыре шага. После входа откройте журнал, выберите класс и дату и поставьте первую отметку — она появится черновиком.</p>
         </div>
         <div class="c5 cta-actions">
           <a class="btn btn-primary btn-lg btn-block dl-btn" href="/eschool_landing/downloads/ESPlus-1.18.19.zip" download data-download="chrome"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>Скачать ZIP для Chrome</a>

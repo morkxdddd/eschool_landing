@@ -83,6 +83,27 @@
   var tabGroups = [];
   var platformHooks = [];
 
+  /* keep the selected tab fully visible inside the horizontally scrolling
+     features strip (clear of the 44px edge arrow / fade) */
+  function revealTab(tab) {
+    var list = closest(tab, '.ftablist');
+    if (!list || list.scrollWidth <= list.clientWidth + 1) return;
+    var r = tab.getBoundingClientRect();
+    var lr = list.getBoundingClientRect();
+    var target = list.scrollLeft;
+    if (r.left < lr.left + 14) target = list.scrollLeft - (lr.left + 14 - r.left);
+    else if (r.right > lr.right - 56) target = list.scrollLeft + (r.right - (lr.right - 56));
+    target = Math.max(0, Math.min(target, list.scrollWidth - list.clientWidth));
+    if (Math.abs(target - list.scrollLeft) < 1) return;
+    if (typeof list.scrollTo === 'function') {
+      try {
+        list.scrollTo({ left: target, behavior: mqReduce.matches ? 'auto' : 'smooth' });
+        return;
+      } catch (e) {}
+    }
+    list.scrollLeft = target;
+  }
+
   function initTabs(group) {
     var tabs = all('[role="tab"]', group);
     if (!tabs.length) return null;
@@ -109,6 +130,7 @@
         if (active) selTab = t;
       });
       if (focus) selTab.focus();
+      revealTab(selTab);
       if (typeof api.onChange === 'function') api.onChange(id);
     };
 
@@ -160,12 +182,16 @@
 
   function applyNote(id) {
     if (!noteEl) return;
-    if (id === 'chrome' && noteText) {
-      noteEl.textContent = noteText;
-      noteEl.hidden = false;
-    } else {
+    if (!noteText) {
       noteEl.hidden = true;
+      noteEl.classList.remove('is-muted');
+      return;
     }
+    noteEl.textContent = noteText;
+    noteEl.hidden = false;
+    /* Keep the note's height reserved on the other tab so switching platforms
+       never changes the module height; visibility:hidden also hides it from AT. */
+    noteEl.classList.toggle('is-muted', id !== 'chrome');
   }
 
   tabGroups.forEach(function (g) {
@@ -200,6 +226,54 @@
     }
   }
   applyNote(detected);
+
+  /* ------------------------------------------- features tab strip affordance */
+
+  all('.ftablist-wrap').forEach(function (wrap) {
+    var list = wrap.querySelector('.ftablist');
+    var prev = wrap.querySelector('[data-ftab-scroll="-1"]');
+    var next = wrap.querySelector('[data-ftab-scroll="1"]');
+    if (!list || !prev || !next) return;
+
+    function setShown(btn, show, fallback) {
+      if (show === !btn.hidden) return;
+      if (!show && doc.activeElement === btn) {
+        if (fallback && !fallback.hidden) fallback.focus();
+        else {
+          var selected = list.querySelector('[role="tab"][aria-selected="true"]');
+          if (selected) selected.focus();
+        }
+      }
+      btn.hidden = !show;
+    }
+    function update() {
+      var max = list.scrollWidth - list.clientWidth;
+      var hasOverflow = max > 1;
+      var canPrev = hasOverflow && list.scrollLeft > 1;
+      var canNext = hasOverflow && list.scrollLeft < max - 1;
+      wrap.classList.toggle('can-scroll-prev', canPrev);
+      wrap.classList.toggle('can-scroll-next', canNext);
+      setShown(prev, canPrev, next);
+      setShown(next, canNext, prev);
+    }
+    function scrollByDir(dir) {
+      var delta = dir * Math.max(140, Math.round(list.clientWidth * 0.6));
+      if (typeof list.scrollBy === 'function') {
+        try {
+          list.scrollBy({ left: delta, behavior: mqReduce.matches ? 'auto' : 'smooth' });
+          return;
+        } catch (e) {}
+      }
+      list.scrollLeft += delta;
+    }
+    on(prev, 'click', function () { scrollByDir(-1); });
+    on(next, 'click', function () { scrollByDir(1); });
+    list.addEventListener('scroll', update, { passive: true });
+    on(window, 'resize', update);
+    on(window, 'load', update);
+    if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) doc.fonts.ready.then(update);
+    update();
+  });
 
   /* --------------------------------------------------------------- download */
 
