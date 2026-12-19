@@ -23,6 +23,7 @@ const execFileAsync = promisify(execFile);
 const DEFAULT_REPO = 'morkxdddd/e-schools-by-fix';
 const DEFAULT_SITE_URL = 'https://morkxdddd.github.io/eschool_landing/';
 const DEFAULT_API_BASE = 'https://api.github.com';
+const DEFAULT_LICENSE_URL = 'https://github.com/morkxdddd/eschool_landing/blob/main/LICENSE';
 const DEFAULT_SITE_SRC = 'src/site';
 const DEFAULT_OUT_DIR = 'docs';
 const DEFAULT_CLAIMS_PATH = 'src/site-claims.json';
@@ -663,7 +664,7 @@ function buildTokens({ siteUrl, basePath, repo, selections, now }) {
     REPO_URL: repoUrl,
     RELEASES_URL: `${repoUrl}/releases`,
     ISSUES_URL: `${repoUrl}/issues`,
-    LICENSE_URL: `${repoUrl}/blob/main/LICENSE`,
+    LICENSE_URL: envValue('LICENSE_URL') || DEFAULT_LICENSE_URL,
     UPDATED_AT: formatDateDDMMYYYY(now),
     YEAR: String(now.getUTCFullYear()),
   };
