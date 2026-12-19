@@ -612,7 +612,6 @@ html:not(.js) .menu-toggle { display: none; }
 .mobile-menu a.mm-link[aria-current="page"] { color: var(--blue-ink); }
 .mobile-menu a.mm-link svg { flex: none; color: var(--ink-muted); }
 .mobile-menu .mm-title { margin: 14px 4px 2px; color: var(--ink-muted); font-size: 0.8125rem; font-weight: 600; }
-.mobile-menu .btn { margin-top: 12px; }
 
 @media (min-width: 1120px) {
   .site-nav {
@@ -867,6 +866,9 @@ html.js .install-module:not(.is-ios) .tabs:not(.is-ready) > [data-panel][id="her
    ========================================================================== */
 
 .hero-figure { margin: 0; min-width: 0; }
+@media (min-width: 1024px) {
+  .hero-figure { align-self: center; }
+}
 
 .shot {
   display: grid;
@@ -891,6 +893,26 @@ html.js .install-module:not(.is-ios) .tabs:not(.is-ready) > [data-panel][id="her
   max-width: 66ch;
 }
 .fig-cap strong { color: var(--ink); font-weight: 500; }
+
+/* click/tap-to-enlarge link around each screenshot (full-size WebP in a new tab) */
+.shot-link {
+  display: block;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.shot-link img { transition: border-color var(--t-hover) ease; }
+.shot-link:hover img { border-color: var(--blue); }
+.shot-link:focus-visible { border-radius: 14px; outline-offset: 3px; }
+.shot-more { display: flex; }
+.shot-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-weight: 500;
+}
+.shot-zoom svg { flex: none; }
 
 /* feature panels: one full-width real screenshot between the lead and the spec list */
 .ftabpanel .shot { margin: 0 0 20px; }
@@ -1312,6 +1334,59 @@ html.js .install-module:not(.is-ios) .tabs:not(.is-ready) > [data-panel][id="her
   .ftabnav:active { background: var(--blue-soft); }
   .ftabnav--prev { left: 4px; }
   .ftabnav--next { right: 4px; }
+}
+
+/* Under 768px the five feature tabs wrap into a compact grid of cells:
+   every label stays fully readable, all tabs are visible at once, and no
+   horizontal scroller, edge fade or arrow overlay is needed. */
+@media (max-width: 767.98px) {
+  .ftablist-wrap { margin-inline: 0; }
+  .ftablist-wrap::before,
+  .ftablist-wrap::after { display: none; }
+  .ftabnav { display: none !important; }
+  [data-tabs].is-ready .ftablist {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    overflow: visible;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: transparent;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .ftab {
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px 5px;
+    border: 0;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--ink-muted);
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+    font-size: 0.875rem;
+    line-height: 1.22;
+  }
+  .ftab:nth-child(1) { border-top-left-radius: 9px; }
+  .ftab:nth-child(3) { border-top-right-radius: 9px; border-right: 0; }
+  .ftab:nth-child(4) { grid-column: span 2; border-bottom-left-radius: 9px; }
+  .ftab:last-child { border-right: 0; border-bottom: 0; border-bottom-right-radius: 9px; }
+  .ftab:nth-child(n + 4) { border-bottom: 0; }
+  .ftab:hover { background: var(--surface-2); color: var(--ink); }
+  .ftab:active { background: var(--blue-soft); }
+  .ftab[aria-selected="true"] {
+    background: var(--blue-soft);
+    color: var(--blue-ink);
+    font-weight: 600;
+  }
+  .ftab::before { top: auto; left: 24%; right: 24%; bottom: 6px; width: auto; height: 2px; }
+  .ftab[aria-selected="true"]::before { background: var(--blue); }
 }
 
 .ftabpanel { padding-top: 4px; }
@@ -1782,6 +1857,16 @@ html.js .install-module:not(.is-ios) .tabs:not(.is-ready) > [data-panel][id="her
 .table td.muted { color: var(--ink-muted); }
 .table kbd { margin: 0 1px; }
 .table--keys td:first-child { white-space: nowrap; }
+@media (max-width: 639.98px) {
+  .table--keys { min-width: 0; width: 100%; table-layout: fixed; }
+  .table--keys th,
+  .table--keys td { padding: 10px 10px; }
+  .table--keys thead th { white-space: normal; }
+  .table--keys th:first-child,
+  .table--keys td:first-child { width: 44%; white-space: normal; }
+  .table--keys th:last-child,
+  .table--keys td:last-child { width: 56%; }
+}
 
 /* checksum / copy blocks */
 .sha { margin: 14px 0; border: 1px solid var(--rule); border-radius: var(--r-panel); background: var(--bg); }
@@ -2055,7 +2140,7 @@ html.js .install-module:not(.is-ios) .tabs:not(.is-ready) > [data-panel][id="her
 
 @media print {
   html, body { background: #fff !important; color: #000 !important; overflow: visible; }
-  .site-header, .site-footer, .mobile-menu, .skip-link, .no-print, .theme-toggle, .faq-ico, .fold-ico, .ftabnav, .sha summary::after, .toc, .doc-aside, .tablist, .ftablist { display: none !important; }
+  .site-header, .site-footer, .mobile-menu, .skip-link, .no-print, .theme-toggle, .faq-ico, .fold-ico, .ftabnav, .shot-more, .sha summary::after, .toc, .doc-aside, .tablist, .ftablist { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   .sec, .doc, .page-head, .nf { padding: 8px 0; border: 0; }
   body * { color: #000 !important; background: transparent !important; border-color: #9a9a9a !important; box-shadow: none !important; }
