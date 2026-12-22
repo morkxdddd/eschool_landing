@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Установка в Chrome и Chromium — Электронный журнал+</title>
-<meta name="description" content="Как установить ЭЖ+ в Chrome, Edge или Яндекс Браузер: четыре шага, режим разработчика, обновление в той же папке, решение проблем и контрольная сумма.">
+<meta name="description" content="Как установить ЭЖ+ в Chrome, Edge или Яндекс Браузер: четыре шага, режим разработчика, обновление ZIP-сборки, решение проблем и контрольная сумма.">
 <link rel="canonical" href="{{SITE_URL}}ustanovka/chrome/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Установка в Chrome и Chromium — Электронный журнал+">
-<meta property="og:description" content="Как установить ЭЖ+ в Chrome, Edge или Яндекс Браузер: четыре шага, режим разработчика, обновление в той же папке, решение проблем и контрольная сумма.">
+<meta property="og:description" content="Как установить ЭЖ+ в Chrome, Edge или Яндекс Браузер: четыре шага, режим разработчика, обновление ZIP-сборки, решение проблем и контрольная сумма.">
 <meta property="og:url" content="{{SITE_URL}}ustanovka/chrome/">
 <meta property="og:image" content="{{SITE_URL}}assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Электронный журнал+ (ЭЖ+) — быстрый журнал учителя поверх staff.e-schools.by">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Установка в Chrome и Chromium — Электронный журнал+">
-<meta name="twitter:description" content="Как установить ЭЖ+ в Chrome, Edge или Яндекс Браузер: четыре шага, режим разработчика, обновление в той же папке, решение проблем и контрольная сумма.">
+<meta name="twitter:description" content="Как установить ЭЖ+ в Chrome, Edge или Яндекс Браузер: четыре шага, режим разработчика, обновление ZIP-сборки, решение проблем и контрольная сумма.">
 <meta name="twitter:image" content="{{SITE_URL}}assets/img/og.png">
 
 <meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)">
@@ -95,7 +95,7 @@
             <li>Подойдёт Chrome, Edge, Яндекс Браузер и другие Chromium-браузеры на компьютере. В Firefox расширение не ставится; для Safari на macOS есть только экспериментальная сборка, в основные ссылки она не входит.</li>
             <li>Вы скачиваете ZIP-архив <code>{{CHROME_FILENAME}}</code>. Кнопка на сайте скачивает файл, а не устанавливает расширение.</li>
             <li>Установка занимает четыре шага и требует включить «Режим разработчика» на странице <code>chrome://extensions/</code>. Это обычный способ для расширений не из магазина.</li>
-            <li>Автообновлений нет: новую версию скачивают с сайта и ставят в ту же папку.</li>
+            <li>При установке из Chrome Web Store обновления приходят автоматически; ZIP-сборка обновляется вручную в той же папке.</li>
             <li>Нужен телефон? Для Android отдельная инструкция — <a href="{{BASE}}ustanovka/android/">установка на Android</a>.</li>
           </ul>
           <p class="pen-note">Chrome не ставится в один клик: без режима разработчика распакованное расширение не загрузить.</p>
@@ -169,7 +169,7 @@
           <ol class="steps">
             <li class="step">
               <span class="cell-no" aria-hidden="true">1</span>
-              <div class="step-body"><p>Скачайте новый ZIP с этой страницы или из GitHub Releases.</p></div>
+              <div class="step-body"><p>Если расширение установлено из Chrome Web Store, обновление придёт автоматически. Для ZIP-сборки скачайте новый ZIP с этой страницы или из GitHub Releases.</p></div>
             </li>
             <li class="step">
               <span class="cell-no" aria-hidden="true">2</span>
@@ -185,7 +185,7 @@
             </li>
           </ol>
           <p class="pen-note">Новая папка — это новое расширение: черновики, роли, настройки и подгруппы могут не перенестись. Обновляйте файлы в той же папке.</p>
-          <p>Расширение может проверять, вышла ли новая версия, запросом к <code>api.github.com</code> — без токенов, оценок и данных учеников. Устанавливать новую версию всё равно нужно вручную: сама она не установится.</p>
+          <p>При установке из Chrome Web Store новые версии устанавливаются автоматически. Расширение не обращается к сторонним серверам: запросы идут только к API <code>staff.e-schools.by</code>; для ZIP-сборки новую версию нужно устанавливать вручную. В «Настройки → Основные → Обновления» показана текущая версия и кнопка «Открыть в Chrome Web Store».</p>
         </section>
 
         <section class="doc-section" id="trouble">
@@ -220,12 +220,12 @@
             <div class="faq-a"><p>Сессия сайта истекла. Войдите на <code>staff.e-schools.by</code> заново и откройте панель. Черновики при этом остаются на месте.</p></div>
           </details>
             <details class="faq-item">
-            <summary><span class="faq-q">Автовход сохраняет пароль. Как отключить?</span><span class="faq-ico" aria-hidden="true"></span></summary>
-            <div class="faq-a"><p>На странице входа снимите галочку «Запомнить логин и пароль на этом компьютере» или откройте «Настройки → Основные → Автовход → Забыть сохранённый вход». Галочка включена по умолчанию, а пароль хранится локально без шифрования — подробнее в разделе <a href="{{BASE}}bezopasnost/#autologin">«Безопасность»</a>.</p></div>
+            <summary><span class="faq-q">Расширение сохраняет пароль?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>Нет. Расширение не вмешивается в официальную страницу входа и не хранит логин или пароль: войдите на <code>staff.e-schools.by</code> как обычно, и расширение использует текущую сессию. Подробнее — в разделе <a href="{{BASE}}bezopasnost/#login">«Безопасность»</a>.</p></div>
           </details>
             <details class="faq-item">
             <summary><span class="faq-q">Как удалить расширение и что будет с данными</span><span class="faq-ico" aria-hidden="true"></span></summary>
-            <div class="faq-a"><p>Откройте <code>chrome://extensions/</code>, нажмите «Удалить» на карточке ЭЖ+ и подтвердите. Черновики, настройки, роли, подгруппы и сохранённый автовход будут удалены. Отметки, уже сохранённые на сервере, останутся в журнале.</p></div>
+            <div class="faq-a"><p>Откройте <code>chrome://extensions/</code>, нажмите «Удалить» на карточке ЭЖ+ и подтвердите. Черновики, настройки, роли и подгруппы будут удалены. Отметки, уже сохранённые на сервере, останутся в журнале.</p></div>
           </details>
           </div>
         </section>
@@ -258,7 +258,7 @@
           <div class="next-links">
         <a href="{{BASE}}kak-polzovatsya/"><span class="nl-t">Как поставить первую отметку</span><span class="nl-d">Быстрый старт, журнал, горячие клавиши, план уроков и итоговые.</span></a>
         <a href="{{BASE}}ustanovka/android/"><span class="nl-t">Установка на Android</span><span class="nl-d">Приложение для Android 7.0+: APK, установка и обновление.</span></a>
-        <a href="{{BASE}}bezopasnost/"><span class="nl-t">Безопасность и данные</span><span class="nl-d">Автовход, локальное хранение, проверка обновлений.</span></a>
+        <a href="{{BASE}}bezopasnost/"><span class="nl-t">Безопасность и данные</span><span class="nl-d">Локальное хранение, разрешения и обновления.</span></a>
         <a href="{{BASE}}voprosy/"><span class="nl-t">Вопросы и решение проблем</span><span class="nl-d">Если что-то не работает или остались сомнения.</span></a>
       </div>
         </section>
