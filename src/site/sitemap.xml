@@ -7,4 +7,5 @@
   <url><loc>{{SITE_URL}}dlya-zavucha/</loc></url>
   <url><loc>{{SITE_URL}}voprosy/</loc></url>
   <url><loc>{{SITE_URL}}bezopasnost/</loc></url>
+  <url><loc>{{SITE_URL}}privacy/</loc></url>
 </urlset>
